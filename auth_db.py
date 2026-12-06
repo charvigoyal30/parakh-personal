@@ -56,6 +56,7 @@ def verify_user_login(email: str, plain_password: str) -> dict | None:
         SELECT id, full_name, email, password_hash, is_active
         FROM users
         WHERE email = %s
+       
         """
         cursor.execute(sql, (email.strip().lower(),))
         user = cursor.fetchone()
@@ -88,6 +89,6 @@ def verify_user_login(email: str, plain_password: str) -> dict | None:
 
 
 if __name__ == "__main__":
-    register_user("Test User", "test2@parakh.xyz", "StrongPass@123")
+    register_user("Test User", "test@parakh.xyz", "StrongPass@123")
     logged_in_user = verify_user_login("test@parakh.xyz", "StrongPass@123")
     print("Login result:", logged_in_user)

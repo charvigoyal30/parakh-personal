@@ -1,8 +1,4 @@
-﻿@
 .env
 __pycache__/
-
-env.local
-.env
-.env.*
-!.env.example
+parakh-main/
+*.zip
